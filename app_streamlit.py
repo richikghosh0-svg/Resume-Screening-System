@@ -12,7 +12,9 @@ screening finishes, so nothing is left on disk.
 """
 from __future__ import annotations
 
+import importlib.util
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -20,6 +22,9 @@ from html import escape as esc
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+# Set the environment variable SCREENR_HOSTED=1 (on Streamlit Community Cloud: app Settings > Secrets,
+# add  SCREENR_HOSTED = "1") when the app runs on a server instead of your own computer.
+HOSTED = bool(os.environ.get("SCREENR_HOSTED"))
 ALLOWED = {".pdf", ".docx", ".txt"}
 MAX_FILES = 200
 
@@ -41,6 +46,7 @@ header[data-testid="stHeader"]{background:transparent}
 .brand{display:flex;align-items:center;gap:12px}
 .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#2563eb);display:flex;align-items:center;justify-content:center}
 .brand b{font-size:19px;display:block;line-height:1.1}.brand span{color:var(--muted);font-size:12.5px}
+.badge.hosted{background:rgba(251,191,36,.10);border-color:rgba(251,191,36,.5);color:var(--amber)}
 .badge{display:inline-block;padding:7px 14px;border-radius:99px;background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.45);color:var(--green);font-size:13px}
 
 /* sidebar sections */
@@ -435,19 +441,29 @@ def main() -> None:
         h1, h2, h3 = st.columns([4, 3, 1.4])
     h1.markdown(f'<div class="brand"><div class="logo">{LOGO}</div><div><b>Screenr AI</b>'
                 f'<span>Resume Screening System</span></div></div>', unsafe_allow_html=True)
-    h2.markdown('<div style="text-align:center"><span class="badge">&#9679; Local mode &middot; '
-                'files stay on this computer</span></div>', unsafe_allow_html=True)
+    if HOSTED:
+        h2.markdown('<div style="text-align:center"><span class="badge hosted">&#9679; Hosted demo &middot; '
+                    'do not upload real resumes</span></div>', unsafe_allow_html=True)
+    else:
+        h2.markdown('<div style="text-align:center"><span class="badge">&#9679; Local mode &middot; '
+                    'files stay on this computer</span></div>', unsafe_allow_html=True)
     with (h3.popover("Settings") if hasattr(h3, "popover") else h3.expander("Settings")):
         reveal = st.checkbox("Show file names (off = blind review with candidate IDs)", value=False)
-        semantic = st.checkbox("Related-skill matching (semantic)", value=False,
+        sem_ok = importlib.util.find_spec("sentence_transformers") is not None
+        semantic = st.checkbox("Related-skill matching (semantic)", value=False, disabled=not sem_ok,
                                help="Gives partial credit for closely related skills, for example PyTorch for "
-                                    "TensorFlow. Needs: pip install sentence-transformers. The first run "
+                                    "TensorFlow. Needs: pip install -r requirements-semantic.txt. The first run "
                                     "downloads a ~90 MB model, so it needs internet once.")
+        if not sem_ok:
+            st.caption("Not available: sentence-transformers is not installed here.")
         if st.button("Clear results"):
             st.session_state.pop("result", None)
             st.rerun()
 
     with st.sidebar:
+        if HOSTED:
+            st.warning("Demo only. Files are processed on a remote server, so use the sample resumes, "
+                       "not real candidates' resumes.")
         st.markdown('<div class="sec">1. Resumes Upload</div>', unsafe_allow_html=True)
         uploads = st.file_uploader("Resumes (PDF, DOCX or TXT)", type=["pdf", "docx", "txt"],
                                    accept_multiple_files=True, label_visibility="collapsed")
@@ -508,7 +524,7 @@ def main() -> None:
                     '<li>Upload resumes (PDF, DOCX or TXT) in the panel on the left.</li>'
                     '<li>Upload or paste a job description. The requirements it finds appear under it.</li>'
                     '<li>Click <b>Screen Resumes</b> to get a ranked shortlist, charts, interview questions and reports.</li>'
-                    '</ol><div style="color:#8a97b2;font-size:13px">Uploaded files are deleted as soon as screening finishes. '
+                    '</ol><div style="color:#8a97b2;font-size:13px">Uploaded files are not stored by this app after screening finishes. '
                     'This is a screening aid; a person must review every candidate.</div></div>',
                     unsafe_allow_html=True)
 

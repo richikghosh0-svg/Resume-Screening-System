@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Resume Screening System
 
 Screens a batch of resumes against a job description and produces a ranked shortlist with the
@@ -32,8 +31,11 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-`sentence-transformers` is a large install. If you do not need related-skill matching, delete
-that line from `requirements.txt` first.
+Related-skill matching is optional and needs a large extra install (it includes PyTorch):
+
+```
+pip install -r requirements-semantic.txt
+```
 
 ## Quick start
 
@@ -115,7 +117,7 @@ With `--semantic` (or the sidebar checkbox), a candidate who lacks a required sk
 closely related one earns partial credit, never more than half a skill. Only skill names, via short
 fixed descriptions, are embedded, never resume text.
 
-- Install `sentence-transformers`; the first run downloads a ~90 MB model, then it works offline.
+- Install it with `pip install -r requirements-semantic.txt`; the first run downloads a ~90 MB model, then it works offline.
 - It credits sibling tools well (for example TensorFlow and PyTorch, SQL and MySQL, AWS and GCP).
 - It does **not** link a concept to a tool (for example machine learning and scikit-learn).
 - Credit only applies within a skill family (languages, web, ML, data, cloud, soft skills).
@@ -131,6 +133,15 @@ fixed descriptions, are embedded, never resume text.
 - **Job descriptions:** save as `.txt` with the title on the first line and headings such as
   "Requirements" and "Nice to have". Skills mentioned only under "Responsibilities" are treated as
   context, not requirements.
+
+## Deploying online
+
+The app is designed to run locally so that resumes never leave your computer. If you put it on a
+server (for example Streamlit Community Cloud), set the environment variable `SCREENR_HOSTED=1`
+(on Community Cloud: app Settings, Secrets, `SCREENR_HOSTED = "1"`). The app then shows a "Hosted
+demo" notice instead of "Local mode". Use sample resumes only. Real resumes are personal data, and
+a public app has no login. Related-skill matching is not installed on a default deployment because
+of its size.
 
 ## Known limits
 
@@ -151,7 +162,7 @@ fixed descriptions, are embedded, never resume text.
 |---|---|
 | `Path not found: ...` | The file or folder is not where the command looks. Use `dir` to list the current folder and check the spelling. |
 | `ModuleNotFoundError` | Activate the venv (`venv\Scripts\activate`) and run `pip install -r requirements.txt`. |
-| `Related-skill matching needs the sentence-transformers package` | `pip install sentence-transformers` (first run also needs internet). |
+| `Related-skill matching needs the sentence-transformers package` | `pip install -r requirements-semantic.txt` (first run also needs internet). |
 | A resume scores 0 skills | It may be a scanned PDF, or use skills outside the vocabulary. Check `warnings` in `out.json`. |
 | `streamlit` is not recognised | Use `python -m streamlit run app_streamlit.py`. |
 
@@ -169,8 +180,6 @@ interview_questions.py  tailored interview questions
 run_all.py              runs the whole pipeline in one command
 app_streamlit.py        web app (Streamlit)
 app.py                  older Flask web app, optional; the Streamlit app replaces it
-requirements.txt        dependencies
+requirements.txt        dependencies (core)
+requirements-semantic.txt  extra dependencies for related-skill matching
 ```
-=======
-# Resume-Screening-System
->>>>>>> f80dbce6a5748c9ebbfadf402efafc80fb581270

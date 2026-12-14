@@ -1,0 +1,5 @@
+# Optional: related-skill (semantic) matching.
+# Large install (includes PyTorch). The first --semantic run also downloads a ~90 MB model.
+#   pip install -r requirements-semantic.txt
+-r requirements.txt
+sentence-transformers>=3.0
