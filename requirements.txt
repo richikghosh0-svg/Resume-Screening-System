@@ -1,0 +1,21 @@
+# Resume Screening System: install everything with
+#   pip install -r requirements.txt
+# Python 3.10 or newer is recommended.
+
+# Reading resumes
+pdfplumber>=0.11
+python-docx>=1.1
+
+# Web app (also installs pandas and altair, which the dashboard uses)
+streamlit>=1.40
+
+# PDF report
+reportlab>=4.0
+
+# Related-skill (semantic) matching. Large install (includes PyTorch).
+# The first --semantic run also downloads a ~90 MB model.
+# Skip this line if you do not need that feature; everything else still works.
+sentence-transformers>=3.0
+
+# Optional: only for the older Flask interface (app.py). Not needed for the Streamlit app.
+# flask>=3.0

@@ -1,0 +1,38 @@
+# Virtual environment and Python cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# REAL RESUMES CONTAIN PERSONAL DATA. Never commit them.
+# Keep your real files in these folders; they are ignored.
+resume/
+resumes/
+uploads/
+
+# Generated output (recreated every run; may contain candidate details)
+results/
+runs/
+out.json
+ranked.csv
+ranked.json
+id_map.json
+fairness_report.json
+jd.json
+report.html
+report.pdf
+shortlist.pdf
+interview_questions.md
+questions_*.md
+similarity_*.txt
+groups.csv
+
+# Secrets and local settings
+.streamlit/secrets.toml
+.env
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

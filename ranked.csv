@@ -1,0 +1,7 @@
+rank,candidate,status,score,required,experience,education,preferred,missing_required,explanation
+1,C01,shortlisted,78.0,40.0,16.0,12.0,10.0,communication,4/5 required skills; 6.3 yrs experience vs 3 needed; education: master; 4/6 preferred skills; missing required: communication
+2,C06,shortlisted,53.0,20.0,8.0,15,10.0,scikit-learn; statistics; communication,"2/5 required skills; 9.2 yrs experience vs 3 needed; education: phd; 4/6 preferred skills; missing required: scikit-learn, statistics, communication"
+3,C04,shortlisted,40.0,20.0,8.0,12.0,0.0,python; scikit-learn; statistics,"2/5 required skills; 11.2 yrs experience vs 3 needed; education: master; 0/6 preferred skills; missing required: python, scikit-learn, statistics"
+4,C05,review,35.0,20.0,0.5,12.0,2.5,sql; statistics; communication,"2/5 required skills; 0.2 yrs experience vs 3 needed (below minimum); education: bachelor; 1/6 preferred skills; missing required: sql, statistics, communication"
+5,C03,not_shortlisted,28.5,10.0,4.0,12.0,2.5,sql; scikit-learn; statistics; communication,"1/5 required skills; 8.4 yrs experience vs 3 needed; education: bachelor; 1/6 preferred skills; missing required: sql, scikit-learn, statistics, communication"
+6,C02,not_shortlisted,17.0,0.0,0.0,12.0,5.0,python; sql; scikit-learn; statistics; communication,"0/5 required skills; 5.4 yrs experience vs 3 needed; education: bachelor; 2/6 preferred skills; missing required: python, sql, scikit-learn, statistics, communication"

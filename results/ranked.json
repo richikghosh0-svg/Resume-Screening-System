@@ -1,0 +1,253 @@
+[
+  {
+    "file": "aarav_sharma_data_scientist.pdf",
+    "status": "shortlisted",
+    "skill_fit": 0.8,
+    "score": 79.2,
+    "breakdown": {
+      "required": 40.0,
+      "experience": 16.0,
+      "education": 12.0,
+      "preferred": 11.2
+    },
+    "matched_required": [
+      "python",
+      "sql",
+      "scikit-learn",
+      "statistics"
+    ],
+    "missing_required": [
+      "communication"
+    ],
+    "matched_preferred": [
+      "tensorflow",
+      "aws",
+      "docker",
+      "airflow"
+    ],
+    "related": [
+      {
+        "kind": "preferred",
+        "skill": "pytorch",
+        "via": "tensorflow",
+        "similarity": 0.83,
+        "credit": 0.5
+      }
+    ],
+    "years": 6.3,
+    "education": "master",
+    "explanation": "4/5 required skills; 6.3 yrs experience vs 3 needed; education: master; 4/6 preferred skills; missing required: communication; related: pytorch ~ tensorflow (0.83)",
+    "flags": [],
+    "candidate_id": "C01",
+    "rank": 1
+  },
+  {
+    "file": "sneha_banerjee_ml_engineer.docx",
+    "status": "shortlisted",
+    "skill_fit": 0.4,
+    "score": 53.4,
+    "breakdown": {
+      "required": 20.0,
+      "experience": 8.0,
+      "education": 15,
+      "preferred": 10.4
+    },
+    "matched_required": [
+      "python",
+      "sql"
+    ],
+    "missing_required": [
+      "scikit-learn",
+      "statistics",
+      "communication"
+    ],
+    "matched_preferred": [
+      "tensorflow",
+      "pytorch",
+      "spark",
+      "airflow"
+    ],
+    "related": [
+      {
+        "kind": "preferred",
+        "skill": "docker",
+        "via": "kubernetes",
+        "similarity": 0.62,
+        "credit": 0.17
+      }
+    ],
+    "years": 9.2,
+    "education": "phd",
+    "explanation": "2/5 required skills; 9.2 yrs experience vs 3 needed; education: phd; 4/6 preferred skills; missing required: scikit-learn, statistics, communication; related: docker ~ kubernetes (0.62)",
+    "flags": [],
+    "candidate_id": "C06",
+    "rank": 2
+  },
+  {
+    "file": "priya_nair_product_manager.pdf",
+    "status": "shortlisted",
+    "skill_fit": 0.4,
+    "score": 40.0,
+    "breakdown": {
+      "required": 20.0,
+      "experience": 8.0,
+      "education": 12.0,
+      "preferred": 0.0
+    },
+    "matched_required": [
+      "sql",
+      "communication"
+    ],
+    "missing_required": [
+      "python",
+      "scikit-learn",
+      "statistics"
+    ],
+    "matched_preferred": [],
+    "related": [],
+    "years": 11.2,
+    "education": "master",
+    "explanation": "2/5 required skills; 11.2 yrs experience vs 3 needed; education: master; 0/6 preferred skills; missing required: python, scikit-learn, statistics",
+    "flags": [],
+    "candidate_id": "C04",
+    "rank": 3
+  },
+  {
+    "file": "rohan_das_fresher.pdf",
+    "status": "review",
+    "skill_fit": 0.49,
+    "score": 40.7,
+    "breakdown": {
+      "required": 24.3,
+      "experience": 0.6,
+      "education": 12.0,
+      "preferred": 3.8
+    },
+    "matched_required": [
+      "python",
+      "scikit-learn"
+    ],
+    "missing_required": [
+      "sql",
+      "statistics",
+      "communication"
+    ],
+    "matched_preferred": [
+      "pytorch"
+    ],
+    "related": [
+      {
+        "kind": "required",
+        "skill": "sql",
+        "via": "mysql",
+        "similarity": 0.72,
+        "credit": 0.43
+      },
+      {
+        "kind": "preferred",
+        "skill": "tensorflow",
+        "via": "pytorch",
+        "similarity": 0.83,
+        "credit": 0.5
+      }
+    ],
+    "years": 0.2,
+    "education": "bachelor",
+    "explanation": "2/5 required skills (+0.43 from related skills); 0.2 yrs experience vs 3 needed (below minimum); education: bachelor; 1/6 preferred skills; missing required: sql, statistics, communication; related: sql ~ mysql (0.72), tensorflow ~ pytorch (0.83)",
+    "flags": [],
+    "candidate_id": "C05",
+    "rank": 4
+  },
+  {
+    "file": "meera_iyer_backend_engineer.pdf",
+    "status": "not_shortlisted",
+    "skill_fit": 0.25,
+    "score": 33.6,
+    "breakdown": {
+      "required": 12.7,
+      "experience": 5.1,
+      "education": 12.0,
+      "preferred": 3.8
+    },
+    "matched_required": [
+      "python"
+    ],
+    "missing_required": [
+      "sql",
+      "scikit-learn",
+      "statistics",
+      "communication"
+    ],
+    "matched_preferred": [
+      "docker"
+    ],
+    "related": [
+      {
+        "kind": "required",
+        "skill": "sql",
+        "via": "postgresql",
+        "similarity": 0.66,
+        "credit": 0.27
+      },
+      {
+        "kind": "preferred",
+        "skill": "aws",
+        "via": "gcp",
+        "similarity": 0.69,
+        "credit": 0.35
+      },
+      {
+        "kind": "preferred",
+        "skill": "spark",
+        "via": "kafka",
+        "similarity": 0.62,
+        "credit": 0.17
+      }
+    ],
+    "years": 8.4,
+    "education": "bachelor",
+    "explanation": "1/5 required skills (+0.27 from related skills); 8.4 yrs experience vs 3 needed; education: bachelor; 1/6 preferred skills; missing required: sql, scikit-learn, statistics, communication; related: sql ~ postgresql (0.66), aws ~ gcp (0.69), spark ~ kafka (0.62)",
+    "flags": [],
+    "candidate_id": "C03",
+    "rank": 5
+  },
+  {
+    "file": "karan_mehta_fullstack.docx",
+    "status": "not_shortlisted",
+    "skill_fit": 0.05,
+    "score": 20.8,
+    "breakdown": {
+      "required": 2.7,
+      "experience": 1.1,
+      "education": 12.0,
+      "preferred": 5.0
+    },
+    "matched_required": [],
+    "missing_required": [
+      "python",
+      "sql",
+      "scikit-learn",
+      "statistics",
+      "communication"
+    ],
+    "matched_preferred": [
+      "aws",
+      "docker"
+    ],
+    "related": [
+      {
+        "kind": "required",
+        "skill": "sql",
+        "via": "postgresql",
+        "similarity": 0.66,
+        "credit": 0.27
+      }
+    ],
+    "years": 5.4,
+    "education": "bachelor",
+    "explanation": "0/5 required skills (+0.27 from related skills); 5.4 yrs experience vs 3 needed; education: bachelor; 2/6 preferred skills; missing required: python, sql, scikit-learn, statistics, communication; related: sql ~ postgresql (0.66)",
+    "flags": [],
+    "candidate_id": "C02",
+    "rank": 6
+  }
+]

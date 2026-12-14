@@ -1,0 +1,23 @@
+Data Scientist
+Nexora Analytics, Kolkata
+
+About the role
+We are looking for a Data Scientist to build ML models that power retail forecasting and customer retention.
+
+Responsibilities
+- Build, validate and deploy machine learning models in production.
+- Work with large datasets using SQL and pandas.
+- Present findings to non-technical stakeholders.
+
+Requirements
+- 3+ years of experience in data science or a related role.
+- Bachelor's or Master's degree in Computer Science, Statistics, Mathematics or a related field.
+- Strong Python and SQL skills.
+- Hands-on experience with scikit-learn and statistics.
+- Good communication skills.
+
+Nice to have
+- Experience with TensorFlow or PyTorch.
+- Familiarity with AWS and Docker.
+- Exposure to Airflow or Spark.
+- PhD is a plus.

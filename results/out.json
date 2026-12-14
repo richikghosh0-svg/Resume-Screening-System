@@ -1,0 +1,333 @@
+[
+  {
+    "file": "aarav_sharma_data_scientist.pdf",
+    "contact": {
+      "name": "Aarav Sharma",
+      "email": "aarav.sharma@example.com",
+      "phone": "+91 98300 12345",
+      "linkedin": "linkedin.com/in/aarav-sharma-ds",
+      "github": "github.com/aaravds"
+    },
+    "skills": [
+      "python",
+      "sql",
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "tensorflow",
+      "machine learning",
+      "statistics",
+      "aws",
+      "docker",
+      "git",
+      "airflow",
+      "tableau",
+      "leadership"
+    ],
+    "education": [
+      {
+        "line": "M.Sc. Statistics, University of Calcutta, 2018 - 2020",
+        "years": [
+          "2018",
+          "2020"
+        ]
+      },
+      {
+        "line": "B.Sc. Mathematics, St. Xavier's College, 2015 - 2018",
+        "years": [
+          "2015",
+          "2018"
+        ]
+      }
+    ],
+    "experience": {
+      "date_ranges_found": 2,
+      "total_months": 76,
+      "total_years": 6.3,
+      "span_months": 77,
+      "span_years": 6.4,
+      "gap_months": 1,
+      "raw": "Senior Data Scientist, Nexora Analytics Mar 2022 - Present\n- Built churn models using Python, scikit-learn and XGBoost, cutting churn by 12%.\n- Deployed pipelines on AWS with Docker and Airflow.\n- Mentored 3 junior analysts; presented results to leadership.\nData Analyst, Bright Retail Pvt Ltd Jul 2020 - Feb 2022\n- Wrote SQL and pandas workflows for weekly reporting.\n- Built Tableau dashboards used by 40+ stakeholders."
+    },
+    "sections": {
+      "header": "Aarav Sharma\naarav.sharma@example.com | +91 98300 12345 | Kolkata, India | linkedin.com/in/aarav-sharma-ds |\ngithub.com/aaravds",
+      "summary": "Data scientist with 4 years of experience building machine learning models for retail forecasting and\ncustomer churn.",
+      "experience": "Senior Data Scientist, Nexora Analytics Mar 2022 - Present\n- Built churn models using Python, scikit-learn and XGBoost, cutting churn by 12%.\n- Deployed pipelines on AWS with Docker and Airflow.\n- Mentored 3 junior analysts; presented results to leadership.\nData Analyst, Bright Retail Pvt Ltd Jul 2020 - Feb 2022\n- Wrote SQL and pandas workflows for weekly reporting.\n- Built Tableau dashboards used by 40+ stakeholders.",
+      "education": "M.Sc. Statistics, University of Calcutta, 2018 - 2020\nB.Sc. Mathematics, St. Xavier's College, 2015 - 2018",
+      "skills": "Python, SQL, pandas, numpy, scikit-learn, TensorFlow, machine learning, statistics, AWS, Docker,\nTableau, Git",
+      "certifications": "- AWS Certified Cloud Practitioner (2022)"
+    },
+    "warnings": []
+  },
+  {
+    "file": "karan_mehta_fullstack.docx",
+    "contact": {
+      "name": "Karan Mehta",
+      "email": "karan.mehta@example.com",
+      "phone": "+91 91234 56789",
+      "linkedin": null,
+      "github": "github.com/karanm"
+    },
+    "skills": [
+      "javascript",
+      "typescript",
+      "react",
+      "node.js",
+      "django",
+      "aws",
+      "docker",
+      "git",
+      "postgresql",
+      "mongodb",
+      "rest api",
+      "graphql"
+    ],
+    "education": [
+      {
+        "line": "B.Tech Information Technology, Pune Institute of Technology, 2017 - 2021",
+        "years": [
+          "2017",
+          "2021"
+        ]
+      }
+    ],
+    "experience": {
+      "date_ranges_found": 2,
+      "total_months": 65,
+      "total_years": 5.4,
+      "span_months": 66,
+      "span_years": 5.5,
+      "gap_months": 1,
+      "raw": "Full Stack Developer, Pixelforge Sep 2022 - Present\nBuilt React and TypeScript front ends with Node.js and GraphQL APIs.\nManaged MongoDB and PostgreSQL databases; deployed on AWS.\nJunior Developer, WebNest Jun 2021 - Aug 2022\nDeveloped Django and REST API features.\nWrote unit tests; used Git and Docker."
+    },
+    "sections": {
+      "header": "Karan Mehta\nkaran.mehta@example.com | +91 91234 56789 | Pune | github.com/karanm",
+      "summary": "Full-stack developer, 3 years building web apps with React and Node.js.",
+      "experience": "Full Stack Developer, Pixelforge Sep 2022 - Present\nBuilt React and TypeScript front ends with Node.js and GraphQL APIs.\nManaged MongoDB and PostgreSQL databases; deployed on AWS.\nJunior Developer, WebNest Jun 2021 - Aug 2022\nDeveloped Django and REST API features.\nWrote unit tests; used Git and Docker.",
+      "education": "B.Tech Information Technology, Pune Institute of Technology, 2017 - 2021",
+      "skills": "JavaScript, TypeScript, React, Node.js, GraphQL, Django, MongoDB, PostgreSQL, AWS, Docker, Git",
+      "certifications": "Meta Front-End Developer Certificate"
+    },
+    "warnings": []
+  },
+  {
+    "file": "meera_iyer_backend_engineer.pdf",
+    "contact": {
+      "name": "Meera Iyer",
+      "email": "meera.iyer@example.com",
+      "phone": "9876543210",
+      "linkedin": null,
+      "github": "github.com/meeraiyer"
+    },
+    "skills": [
+      "python",
+      "java",
+      "go",
+      "spring",
+      "gcp",
+      "docker",
+      "kubernetes",
+      "terraform",
+      "ci/cd",
+      "git",
+      "postgresql",
+      "redis",
+      "kafka",
+      "rest api",
+      "agile",
+      "scrum"
+    ],
+    "education": [
+      {
+        "line": "B.Tech Computer Science, NIT Trichy, 2014 - 2018",
+        "years": [
+          "2014",
+          "2018"
+        ]
+      }
+    ],
+    "experience": {
+      "date_ranges_found": 2,
+      "total_months": 101,
+      "total_years": 8.4,
+      "span_months": 102,
+      "span_years": 8.5,
+      "gap_months": 1,
+      "raw": "Software Engineer II, Cloudwave Technologies Jan 2021 - Present\n- Designed REST API services in Java and Spring serving 2M requests/day.\n- Migrated monolith to Kubernetes on GCP; introduced CI/CD with Terraform.\n- Used Kafka and PostgreSQL for event streaming.\nSoftware Engineer, Finlytics Jun 2018 - Dec 2020\n- Built microservices in Java; improved latency by 35%.\n- Worked in Agile/Scrum teams."
+    },
+    "sections": {
+      "header": "Meera Iyer\nmeera.iyer@example.com | 9876543210 | Bengaluru | github.com/meeraiyer",
+      "summary": "Backend engineer focused on scalable APIs and distributed systems.",
+      "experience": "Software Engineer II, Cloudwave Technologies Jan 2021 - Present\n- Designed REST API services in Java and Spring serving 2M requests/day.\n- Migrated monolith to Kubernetes on GCP; introduced CI/CD with Terraform.\n- Used Kafka and PostgreSQL for event streaming.\nSoftware Engineer, Finlytics Jun 2018 - Dec 2020\n- Built microservices in Java; improved latency by 35%.\n- Worked in Agile/Scrum teams.",
+      "education": "B.Tech Computer Science, NIT Trichy, 2014 - 2018",
+      "skills": "Java, Spring, Python, PostgreSQL, Redis, Kafka, Kubernetes, Docker, GCP, Terraform, CI/CD, Git,\nREST API",
+      "projects": "- Open-source contributor to a rate-limiting library (Go)."
+    },
+    "warnings": []
+  },
+  {
+    "file": "priya_nair_product_manager.pdf",
+    "contact": {
+      "name": "Priya Nair",
+      "email": "priya.nair@example.com",
+      "phone": "+91 99887 76655",
+      "linkedin": "linkedin.com/in/priyanair-pm",
+      "github": null
+    },
+    "skills": [
+      "sql",
+      "tableau",
+      "excel",
+      "agile",
+      "scrum",
+      "project management",
+      "communication",
+      "leadership"
+    ],
+    "education": [
+      {
+        "line": "MBA, IIM Calcutta, 2013 - 2015",
+        "years": [
+          "2013",
+          "2015"
+        ]
+      },
+      {
+        "line": "B.E. Electronics, Mumbai University, 2009 - 2013",
+        "years": [
+          "2009",
+          "2013"
+        ]
+      }
+    ],
+    "experience": {
+      "date_ranges_found": 3,
+      "total_months": 135,
+      "total_years": 11.2,
+      "span_months": 137,
+      "span_years": 11.4,
+      "gap_months": 2,
+      "raw": "Group Product Manager, Stackhive Feb 2021 - Present\n- Led a team of 6 PMs; owned roadmap for analytics suite.\n- Drove 30% ARR growth through self-serve onboarding.\n- Strong project management and stakeholder communication.\nProduct Manager, Trellis Software Aug 2017 - Jan 2021\n- Shipped 3 major releases using Agile and Scrum.\n- Used SQL and Excel for product analytics.\nBusiness Analyst, Infocore Jul 2015 - Jul 2017\n- Gathered requirements; wrote user stories."
+    },
+    "sections": {
+      "header": "Priya Nair\npriya.nair@example.com | +91 99887 76655 | Mumbai | linkedin.com/in/priyanair-pm",
+      "summary": "Product manager with 8 years of experience in B2B SaaS.",
+      "experience": "Group Product Manager, Stackhive Feb 2021 - Present\n- Led a team of 6 PMs; owned roadmap for analytics suite.\n- Drove 30% ARR growth through self-serve onboarding.\n- Strong project management and stakeholder communication.\nProduct Manager, Trellis Software Aug 2017 - Jan 2021\n- Shipped 3 major releases using Agile and Scrum.\n- Used SQL and Excel for product analytics.\nBusiness Analyst, Infocore Jul 2015 - Jul 2017\n- Gathered requirements; wrote user stories.",
+      "education": "MBA, IIM Calcutta, 2013 - 2015\nB.E. Electronics, Mumbai University, 2009 - 2013",
+      "skills": "Product strategy, SQL, Excel, Tableau, Agile, Scrum, project management, leadership, communication"
+    },
+    "warnings": []
+  },
+  {
+    "file": "rohan_das_fresher.pdf",
+    "contact": {
+      "name": "Rohan Das",
+      "email": "rohan.das@example.com",
+      "phone": "+91 70012 34567",
+      "linkedin": null,
+      "github": null
+    },
+    "skills": [
+      "python",
+      "c++",
+      "flask",
+      "pandas",
+      "numpy",
+      "scikit-learn",
+      "pytorch",
+      "machine learning",
+      "deep learning",
+      "computer vision",
+      "git",
+      "mysql",
+      "linux"
+    ],
+    "education": [
+      {
+        "line": "B.Tech Computer Science, Jadavpur University, 2021 - 2025",
+        "years": [
+          "2021",
+          "2025"
+        ]
+      }
+    ],
+    "experience": {
+      "date_ranges_found": 1,
+      "total_months": 2,
+      "total_years": 0.2,
+      "span_months": 2,
+      "span_years": 0.2,
+      "gap_months": 0,
+      "raw": "Machine Learning Intern, Sensei Labs Jun 2025 - Aug 2025\n- Trained a CNN image classifier in PyTorch for defect detection.\n- Cleaned datasets with pandas and numpy."
+    },
+    "sections": {
+      "header": "Rohan Das\nrohan.das@example.com | +91 70012 34567 | Kolkata",
+      "summary": "Final-year engineering graduate seeking an entry-level software or ML role.",
+      "experience": "Machine Learning Intern, Sensei Labs Jun 2025 - Aug 2025\n- Trained a CNN image classifier in PyTorch for defect detection.\n- Cleaned datasets with pandas and numpy.",
+      "education": "B.Tech Computer Science, Jadavpur University, 2021 - 2025",
+      "skills": "Python, C++, PyTorch, pandas, numpy, deep learning, computer vision, Git, Linux",
+      "projects": "- EEG emotion classifier using Random Forest and SVM (Python, scikit-learn)\n- Hospital management web app (Flask, MySQL)"
+    },
+    "warnings": []
+  },
+  {
+    "file": "sneha_banerjee_ml_engineer.docx",
+    "contact": {
+      "name": "Sneha Banerjee",
+      "email": "sneha.banerjee@example.com",
+      "phone": "+91 98765 43210",
+      "linkedin": "linkedin.com/in/snehab",
+      "github": null
+    },
+    "skills": [
+      "python",
+      "sql",
+      "fastapi",
+      "tensorflow",
+      "pytorch",
+      "machine learning",
+      "deep learning",
+      "nlp",
+      "etl",
+      "kubernetes",
+      "spark",
+      "hadoop",
+      "kafka",
+      "airflow"
+    ],
+    "education": [
+      {
+        "line": "Ph.D. Computer Science, IISc Bangalore, 2015 - 2020",
+        "years": [
+          "2015",
+          "2020"
+        ]
+      },
+      {
+        "line": "M.Tech Computer Science, IIT Kharagpur, 2013 - 2015",
+        "years": [
+          "2013",
+          "2015"
+        ]
+      }
+    ],
+    "experience": {
+      "date_ranges_found": 3,
+      "total_months": 111,
+      "total_years": 9.2,
+      "span_months": 112,
+      "span_years": 9.3,
+      "gap_months": 1,
+      "raw": "Machine Learning Engineer, Lingua AI Oct 2020 - Present\nFine-tuned NLP models with PyTorch; served via FastAPI and Kubernetes.\nBuilt feature pipelines with Spark and Airflow.\nResearch Intern, IISc May 2019 - Jul 2019\nPublished a paper on transformer compression.\nData Engineer, Datagrid Aug 2017 - Sep 2020\nETL pipelines in Python and SQL; Hadoop and Kafka."
+    },
+    "sections": {
+      "header": "Sneha Banerjee\nsneha.banerjee@example.com | +91 98765 43210 | Hyderabad | linkedin.com/in/snehab",
+      "summary": "ML engineer working on NLP and recommendation systems; PhD in computer science.",
+      "experience": "Machine Learning Engineer, Lingua AI Oct 2020 - Present\nFine-tuned NLP models with PyTorch; served via FastAPI and Kubernetes.\nBuilt feature pipelines with Spark and Airflow.\nResearch Intern, IISc May 2019 - Jul 2019\nPublished a paper on transformer compression.\nData Engineer, Datagrid Aug 2017 - Sep 2020\nETL pipelines in Python and SQL; Hadoop and Kafka.",
+      "education": "Ph.D. Computer Science, IISc Bangalore, 2015 - 2020\nM.Tech Computer Science, IIT Kharagpur, 2013 - 2015",
+      "skills": "Python, PyTorch, TensorFlow, NLP, deep learning, machine learning, Spark, Airflow, Kubernetes, FastAPI, SQL",
+      "publications": "Compressing Transformers for Edge Devices, 2020"
+    },
+    "warnings": []
+  }
+]

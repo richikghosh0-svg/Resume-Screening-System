@@ -1,0 +1,58 @@
+Embedding skill descriptions
+Credit rules: nothing below 0.5, up to 0.5 of a skill at 0.8+
+
+[required] python
+    java                 similarity 0.54  ->  credit 0.07
+    javascript           similarity 0.53  ->  credit 0.06
+    r                    similarity 0.52  ->  credit 0.03
+    go                   similarity 0.50  ->  credit 0
+[required] sql
+    mysql                similarity 0.72  ->  credit 0.37
+    postgresql           similarity 0.66  ->  credit 0.26
+    mongodb              similarity 0.42  ->  credit 0
+    pandas               similarity 0.31  ->  credit 0
+[required] scikit-learn
+    keras                similarity 0.46  ->  credit 0
+    pytorch              similarity 0.46  ->  credit 0
+    pandas               similarity 0.45  ->  credit 0
+    numpy                similarity 0.42  ->  credit 0
+[required] statistics
+    data analysis        similarity 0.42  ->  credit 0
+    pandas               similarity 0.34  ->  credit 0
+    machine learning     similarity 0.34  ->  credit 0
+    computer vision      similarity 0.25  ->  credit 0
+[required] communication
+    leadership           similarity 0.34  ->  credit 0
+    project management   similarity 0.26  ->  credit 0
+    scrum                similarity 0.21  ->  credit 0
+    agile                similarity 0.21  ->  credit 0
+[preferred] tensorflow
+    pytorch              similarity 0.83  ->  credit 0.5
+    keras                similarity 0.77  ->  credit 0.44
+    deep learning        similarity 0.54  ->  credit 0.07
+    machine learning     similarity 0.45  ->  credit 0
+[preferred] pytorch
+    tensorflow           similarity 0.83  ->  credit 0.5
+    keras                similarity 0.76  ->  credit 0.44
+    deep learning        similarity 0.54  ->  credit 0.07
+    scikit-learn         similarity 0.46  ->  credit 0
+[preferred] aws
+    gcp                  similarity 0.69  ->  credit 0.32
+    azure                similarity 0.68  ->  credit 0.3
+    terraform            similarity 0.48  ->  credit 0
+    linux                similarity 0.46  ->  credit 0
+[preferred] docker
+    kubernetes           similarity 0.62  ->  credit 0.2
+    ci/cd                similarity 0.37  ->  credit 0
+    terraform            similarity 0.29  ->  credit 0
+    git                  similarity 0.28  ->  credit 0
+[preferred] spark
+    hadoop               similarity 0.70  ->  credit 0.33
+    kafka                similarity 0.62  ->  credit 0.2
+    airflow              similarity 0.53  ->  credit 0.05
+    data engineering     similarity 0.42  ->  credit 0
+[preferred] airflow
+    data engineering     similarity 0.59  ->  credit 0.14
+    spark                similarity 0.53  ->  credit 0.05
+    kafka                similarity 0.49  ->  credit 0
+    etl                  similarity 0.40  ->  credit 0
