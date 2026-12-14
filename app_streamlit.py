@@ -12,16 +12,18 @@ screening finishes, so nothing is left on disk.
 """
 from __future__ import annotations
 
+import copy
+import hashlib
 import importlib.util
 import json
 import os
-import subprocess
-import sys
 import tempfile
+from dataclasses import asdict
 from html import escape as esc
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+import streamlit as st
+
 # Set the environment variable SCREENR_HOSTED=1 (on Streamlit Community Cloud: app Settings > Secrets,
 # add  SCREENR_HOSTED = "1") when the app runs on a server instead of your own computer.
 HOSTED = bool(os.environ.get("SCREENR_HOSTED"))
@@ -131,54 +133,80 @@ LOGO = ('<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="whi
 
 
 # ------------------------------------------------------------------ pipeline
+# Everything runs inside this one Python process: no repeated start-ups, and the embedding
+# model (if used) is loaded once and kept for later screenings.
 
-def screen(files: list[tuple[str, bytes]], jd_text: str, reveal: bool, semantic: bool = False) -> dict:
-    """Run the full pipeline on uploaded files and return everything the UI needs."""
-    with tempfile.TemporaryDirectory(prefix="resume_screen_") as tmp:
-        base = Path(tmp)
-        res_dir = base / "resumes"
-        res_dir.mkdir()
-        used = set()
-        skipped = []
-        for i, (name, data) in enumerate(files, 1):
-            ext = Path(name).suffix.lower()
-            if ext not in ALLOWED:
-                skipped.append(name)
-                continue
-            safe = "".join(c for c in Path(name).name if c.isalnum() or c in "._- ") or f"resume_{i}{ext}"
-            if safe in used:
-                safe = f"{i}_{safe}"
-            used.add(safe)
-            (res_dir / safe).write_bytes(data)
-        if not used:
-            raise ValueError("None of those files are supported. Use PDF, DOCX or TXT.")
-        jd_path = base / "jd.txt"
-        jd_path.write_text(jd_text, encoding="utf-8")
-        out = base / "results"
-        cmd = [sys.executable, str(HERE / "run_all.py"), str(res_dir), str(jd_path), "--out", str(out)]
-        if reveal:
-            cmd.append("--reveal")
-        if semantic:
-            cmd.append("--semantic")
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
-        if proc.returncode != 0:
-            raise RuntimeError((proc.stdout + proc.stderr)[-1500:])
-        read = lambda n: (out / n).read_text(encoding="utf-8")  # noqa: E731
-        from dataclasses import asdict
-        from jd_parser import parse_jd
-        return {
-            "criteria": asdict(parse_jd(jd_text)),
-            "title": jd_text.strip().splitlines()[0][:80],
-            "parsed": json.loads(read("out.json")),
-            "ranked": json.loads(read("ranked.json")),
-            "fair": json.loads(read("fairness_report.json")),
-            "report_html": read("report.html"),
-            "csv": read("ranked.csv"),
-            "id_map": read("id_map.json"),
-            "skipped": skipped,
-            "reveal": reveal,
-            "semantic": semantic,
-        }
+@st.cache_resource(show_spinner=False)
+def get_embedder():
+    from semantic import SkillEmbedder
+    return SkillEmbedder()
+
+
+def parse_one(name: str, data: bytes, cache: dict | None = None) -> dict:
+    """Parse one resume. Results are remembered for this browser session only (by file content),
+    so screening the same resumes again against another job description skips the slow reading."""
+    key = hashlib.sha256(name.encode() + b"\0" + data).hexdigest()
+    if cache is not None and key in cache:
+        return copy.deepcopy(cache[key])
+    from resume_parser import ParsedResume, parse_resume
+    with tempfile.TemporaryDirectory(prefix="resume_parse_") as tmp:
+        path = Path(tmp) / name
+        path.write_bytes(data)
+        try:
+            result = parse_resume(path)
+        except Exception as exc:  # keep going; report per-file failures
+            result = ParsedResume(file=name, warnings=[f"failed: {exc}"])
+    parsed = asdict(result)
+    if cache is not None:
+        cache[key] = copy.deepcopy(parsed)
+    return parsed
+
+
+def screen(files: list[tuple[str, bytes]], jd_text: str, reveal: bool, semantic: bool = False,
+           progress=None, cache: dict | None = None) -> dict:
+    """Run the full pipeline on uploaded files and return everything the UI needs.
+    progress(text, fraction) is called as work advances; cache is a dict for parsed resumes."""
+    from fairness_check import compute as fairness_compute
+    from jd_parser import parse_jd
+    from make_report import build as build_html_report
+    from score_resumes import id_map_json, rank, ranked_to_csv
+
+    say = progress or (lambda text, frac: None)
+    ok = [(n, d) for n, d in files if Path(n).suffix.lower() in ALLOWED]
+    skipped = [n for n, _ in files if Path(n).suffix.lower() not in ALLOWED]
+    if not ok:
+        raise ValueError("None of those files are supported. Use PDF, DOCX or TXT.")
+
+    parsed, used = [], set()
+    for i, (name, data) in enumerate(ok, 1):
+        say(f"Reading resumes... {i}/{len(ok)}", (i - 1) / len(ok) * 0.8)
+        safe = "".join(c for c in Path(name).name if c.isalnum() or c in "._- ") or f"resume_{i}{Path(name).suffix}"
+        if safe in used:
+            safe = f"{i}_{safe}"
+        used.add(safe)
+        parsed.append(parse_one(safe, data, cache))
+
+    say("Scoring candidates...", 0.82)
+    crit = parse_jd(jd_text)
+    embedder = None
+    if semantic:
+        say("Loading the related-skill model (first time only)...", 0.84)
+        embedder = get_embedder()
+    ranked = rank(parsed, crit, embedder)
+    say("Building the report and fairness checks...", 0.93)
+    return {
+        "criteria": asdict(crit),
+        "title": jd_text.strip().splitlines()[0][:80],
+        "parsed": parsed,
+        "ranked": ranked,
+        "fair": fairness_compute(parsed, crit, ranked),
+        "report_html": build_html_report(ranked, crit, reveal),
+        "csv": ranked_to_csv(ranked, reveal),
+        "id_map": id_map_json(ranked),
+        "skipped": skipped,
+        "reveal": reveal,
+        "semantic": semantic,
+    }
 
 
 # ------------------------------------------------------------------ html pieces
@@ -458,6 +486,7 @@ def main() -> None:
             st.caption("Not available: sentence-transformers is not installed here.")
         if st.button("Clear results"):
             st.session_state.pop("result", None)
+            st.session_state.pop("_parse_cache", None)
             st.rerun()
 
     with st.sidebar:
@@ -509,13 +538,17 @@ def main() -> None:
         elif len(jd_text.strip()) < 30:
             st.error("Please add a job description (upload a .txt file or paste it).")
         else:
-            with st.spinner("Parsing, scoring and checking fairness..."):
-                try:
-                    st.session_state["result"] = screen([(u.name, u.getvalue()) for u in uploads],
-                                                        jd_text, reveal, semantic)
-                except Exception as exc:  # show the reason instead of a stack trace
-                    st.session_state.pop("result", None)
-                    st.error(f"Screening failed:\n\n{exc}")
+            bar = st.progress(0.0, text="Starting...")
+            try:
+                st.session_state["result"] = screen(
+                    [(u.name, u.getvalue()) for u in uploads], jd_text, reveal, semantic,
+                    progress=lambda text, frac: bar.progress(min(1.0, frac), text=text),
+                    cache=st.session_state.setdefault("_parse_cache", {}))
+            except Exception as exc:  # show the reason instead of a stack trace
+                st.session_state.pop("result", None)
+                st.error(f"Screening failed:\n\n{exc}")
+            finally:
+                bar.empty()
 
     if "result" in st.session_state:
         show_results(st.session_state["result"])

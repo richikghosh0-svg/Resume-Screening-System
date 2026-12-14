@@ -109,6 +109,19 @@ def group_audit(ranked, groups_path: Path) -> list[dict]:
              "flag": bool(best and rates[g] / best < 0.8)} for g in sorted(rates)]
 
 
+def compute(resumes: list[dict], crit, ranked: list[dict], groups_path: Path | None = None) -> dict:
+    """All fairness checks as a dict (same content as fairness_report.json), with no printing."""
+    ids = {r["file"]: r["candidate_id"] for r in ranked}
+    report = {
+        "blind_test_failures": blind_test(resumes, crit),
+        "personal_details": {ids[f]: v for f, v in personal_details(resumes).items()},
+        "career_breaks": [{**r, "candidate": ids[r["file"]]} for r in career_breaks(resumes, crit)],
+    }
+    if groups_path:
+        report["group_audit"] = group_audit(ranked, Path(groups_path))
+    return report
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 3:
         sys.exit(__doc__)

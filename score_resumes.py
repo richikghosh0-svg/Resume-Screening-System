@@ -138,6 +138,25 @@ def score_candidate(resume: dict, crit: JobCriteria, embedder=None) -> dict:
     }
 
 
+def ranked_to_csv(ranked: list[dict], reveal: bool = False) -> str:
+    """The ranking as CSV text. Candidates appear as IDs unless reveal is True."""
+    import io
+    label = (lambda r: r["file"]) if reveal else (lambda r: r["candidate_id"])
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["rank", "candidate", "status", "score", "required", "experience",
+                "education", "preferred", "missing_required", "explanation"])
+    for r in ranked:
+        b = r["breakdown"]
+        w.writerow([r["rank"], label(r), r["status"], r["score"], b["required"], b["experience"],
+                    b["education"], b["preferred"], "; ".join(r["missing_required"]), r["explanation"]])
+    return buf.getvalue()
+
+
+def id_map_json(ranked: list[dict]) -> str:
+    return json.dumps({r["candidate_id"]: r["file"] for r in ranked}, indent=2, sort_keys=True)
+
+
 def load_criteria(arg: str) -> JobCriteria:
     p = Path(arg)
     if not p.exists():
@@ -195,15 +214,7 @@ if __name__ == "__main__":
 
     out_csv = Path(a.csv)
     with out_csv.open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["rank", "candidate", "status", "score", "required", "experience",
-                    "education", "preferred", "missing_required", "explanation"])
-        for r in ranked:
-            b = r["breakdown"]
-            w.writerow([r["rank"], label(r), r["status"], r["score"], b["required"], b["experience"],
-                        b["education"], b["preferred"], "; ".join(r["missing_required"]),
-                        r["explanation"]])
+        f.write(ranked_to_csv(ranked, a.reveal))
     out_csv.with_suffix(".json").write_text(json.dumps(ranked, indent=2), encoding="utf-8")
-    Path("id_map.json").write_text(json.dumps({r["candidate_id"]: r["file"] for r in ranked},
-                                              indent=2, sort_keys=True), encoding="utf-8")
+    Path("id_map.json").write_text(id_map_json(ranked), encoding="utf-8")
     print(f"\nSaved {out_csv}, {out_csv.with_suffix('.json')} and id_map.json (ID -> file; keep for the final reviewer)")
