@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Resume Screening System
 
 Screens a batch of resumes against a job description and produces a ranked shortlist with the
@@ -170,3 +171,6 @@ app_streamlit.py        web app (Streamlit)
 app.py                  older Flask web app, optional; the Streamlit app replaces it
 requirements.txt        dependencies
 ```
+=======
+# Resume-Screening-System
+>>>>>>> f80dbce6a5748c9ebbfadf402efafc80fb581270
